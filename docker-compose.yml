@@ -14,7 +14,7 @@ services:
       DB_PORT: 3306
       DB_DATABASE: cars
       DB_USERNAME: laravel
-      DB_PASSWORD: secret
+      DB_PASSWORD: ${MYSQL_APP_PASSWORD}
       SESSION_DRIVER: file
     depends_on:
       mysql:
@@ -26,14 +26,14 @@ services:
     environment:
       MYSQL_DATABASE: cars
       MYSQL_USER: laravel
-      MYSQL_PASSWORD: secret
-      MYSQL_ROOT_PASSWORD: rootsecret
+      MYSQL_PASSWORD: ${MYSQL_APP_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     ports:
       - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootsecret"]
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$${MYSQL_ROOT_PASSWORD}"]
       interval: 5s
       timeout: 5s
       retries: 10
