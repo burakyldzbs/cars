@@ -1,0 +1,61 @@
+
+services:
+  app:
+    build: .
+    container_name: cars-app
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_KEY: ${APP_KEY}
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: cars
+      DB_USERNAME: laravel
+      DB_PASSWORD: secret
+      SESSION_DRIVER: file
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.4
+    container_name: cars-mysql
+    environment:
+      MYSQL_DATABASE: cars
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: rootsecret
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootsecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: cars-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    depends_on:
+      - app
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: cars-grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+  
+
+
+volumes:
+  mysql_data:
