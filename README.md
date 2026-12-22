@@ -1,58 +1,281 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Cars Auction – DevOps Edition
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 🇬🇧 English
 
-## About Laravel
+### Project Description
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Cars Auction is a Laravel-based vehicle auction API developed as part of a university DevOps project.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The project demonstrates how a web application can be containerized with Docker, tested automatically using GitHub Actions, and monitored using Prometheus and Grafana.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Technologies Used
 
-## Learning Laravel
+- **Backend:** PHP 8.4, Laravel 13
+- **Database:** MySQL 8.4
+- **Containerization:** Docker, Docker Compose
+- **CI:** GitHub Actions
+- **Monitoring:** Prometheus
+- **Visualization:** Grafana
+- **Testing:** PHPUnit
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Features
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- List available cars.
+- List vehicle auctions.
+- View auction details.
+- Submit bids on active auctions.
+- Monitor application and database health.
+- Collect HTTP request and response time metrics.
+- Visualize application metrics with Grafana.
+- Automatically run tests and build Docker images with GitHub Actions.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### API Endpoints
 
-## Agentic Development
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/cars` | List all cars |
+| GET | `/api/auctions` | List all auctions |
+| GET | `/api/auctions/{id}` | View auction details |
+| POST | `/api/auctions/{id}/bids` | Submit a bid |
+| GET | `/health` | Check application and database health |
+| GET | `/metrics` | Expose Prometheus metrics |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Installation and Setup
+
+**Requirements:**
+- Docker Desktop
+- Git
+
+**1. Clone the repository**
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/burakyldzbs/cars.git
+cd cars
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+**2. Configure environment variables**
 
-## Contributing
+Create your environment file:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+cp .env.example .env
+```
 
-## Code of Conduct
+Make sure the `APP_KEY` variable is configured in the root `.env` file.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**3. Start Docker services**
 
-## Security Vulnerabilities
+```bash
+docker compose up -d --build
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+**4. Run database migrations**
 
-## License
+```bash
+docker compose exec app php artisan migrate --force
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**5. Access the application**
+
+- Laravel API: http://localhost:8000
+- Prometheus: http://localhost:9090
+- Grafana: http://localhost:3000
+
+### Monitoring
+
+Prometheus collects metrics from the Laravel `/metrics` endpoint every 5 seconds.
+
+The collected metrics include:
+
+- Application status
+- Total HTTP requests
+- HTTP requests grouped by status code
+- Total response time
+- Last request response time
+
+Grafana uses Prometheus as its data source to visualize application performance.
+
+**Dashboard:** Cars Auction Monitoring
+
+Dashboard panels:
+- HTTP Request Count
+- Response Time
+
+### GitHub Actions – Continuous Integration
+
+The CI pipeline is defined in `.github/workflows/ci.yml`.
+
+It is automatically triggered when code is pushed to the `main` branch or when a pull request targets `main`.
+
+Pipeline steps:
+
+1. Check out the source code.
+2. Set up PHP.
+3. Install Composer dependencies.
+4. Prepare the Laravel testing environment.
+5. Run automated tests.
+6. Build the Docker image.
+
+### Running Tests
+
+Run tests inside the Docker container:
+
+```bash
+docker compose exec app php artisan test
+```
+
+SQLite is used as the database in the GitHub Actions testing environment.
+
+### Stopping Docker Services
+
+```bash
+docker compose down
+```
+
+### Project Objective
+
+The objective of this project is to demonstrate the packaging, automated testing, continuous integration, and monitoring of a Laravel API application using modern DevOps tools.
+
+### License
+
+This project was developed for educational purposes.
+
+---
+
+## 🇹🇷 Türkçe
+
+### Proje Açıklaması
+
+Cars Auction, üniversite DevOps dersi kapsamında geliştirilen Laravel tabanlı bir araç açık artırma API projesidir.
+
+Proje; bir web uygulamasının Docker ile container haline getirilmesini, GitHub Actions ile otomatik test edilmesini ve Prometheus ile Grafana kullanılarak izlenmesini göstermektedir.
+
+### Kullanılan Teknolojiler
+
+- **Backend:** PHP 8.4, Laravel 13
+- **Veritabanı:** MySQL 8.4
+- **Containerization:** Docker, Docker Compose
+- **CI:** GitHub Actions
+- **Monitoring:** Prometheus
+- **Görselleştirme:** Grafana
+- **Test:** PHPUnit
+
+### Özellikler
+
+- Araçları listeleme.
+- Araç açık artırmalarını listeleme.
+- Açık artırma detaylarını görüntüleme.
+- Aktif açık artırmalara teklif verme.
+- Uygulama ve veritabanı sağlık kontrolü.
+- HTTP istek ve yanıt süresi metriklerini toplama.
+- Grafana ile uygulama metriklerini görselleştirme.
+- GitHub Actions ile otomatik test ve Docker imajı oluşturma.
+
+### API Endpoint'leri
+
+| Method | Endpoint | Açıklama |
+|---|---|---|
+| GET | `/api/cars` | Tüm araçları listeler |
+| GET | `/api/auctions` | Tüm açık artırmaları listeler |
+| GET | `/api/auctions/{id}` | Açık artırma detaylarını gösterir |
+| POST | `/api/auctions/{id}/bids` | Teklif gönderir |
+| GET | `/health` | Uygulama ve veritabanı sağlığını kontrol eder |
+| GET | `/metrics` | Prometheus metriklerini sunar |
+
+### Kurulum ve Çalıştırma
+
+**Gereksinimler:**
+- Docker Desktop
+- Git
+
+**1. Projeyi klonlayın**
+
+```bash
+git clone https://github.com/burakyldzbs/cars.git
+cd cars
+```
+
+**2. Ortam değişkenlerini hazırlayın**
+
+```bash
+cp .env.example .env
+```
+
+Projenin kök dizinindeki `.env` dosyasında `APP_KEY` değişkeninin tanımlı olduğundan emin olun.
+
+**3. Docker servislerini başlatın**
+
+```bash
+docker compose up -d --build
+```
+
+**4. Veritabanı migration işlemini çalıştırın**
+
+```bash
+docker compose exec app php artisan migrate --force
+```
+
+**5. Uygulamaya erişin**
+
+- Laravel API: http://localhost:8000
+- Prometheus: http://localhost:9090
+- Grafana: http://localhost:3000
+
+### Monitoring (İzleme)
+
+Prometheus, Laravel uygulamasının `/metrics` endpoint'inden her 5 saniyede bir metrik toplar.
+
+Toplanan metrikler:
+
+- Uygulama durumu
+- Toplam HTTP istek sayısı
+- HTTP durum kodlarına göre istek sayıları
+- Toplam yanıt süresi
+- Son isteğin yanıt süresi
+
+Grafana, Prometheus'u veri kaynağı olarak kullanarak uygulama performansını görselleştirir.
+
+**Dashboard:** Cars Auction Monitoring
+
+Dashboard panelleri:
+- HTTP Request Count
+- Response Time
+
+### GitHub Actions – Continuous Integration
+
+CI pipeline yapılandırması `.github/workflows/ci.yml` dosyasında bulunmaktadır.
+
+`main` branch'ine kod gönderildiğinde veya `main` branch'ini hedefleyen bir pull request açıldığında otomatik olarak çalışır.
+
+Pipeline adımları:
+
+1. Kaynak kodları GitHub'dan alır.
+2. PHP ortamını hazırlar.
+3. Composer bağımlılıklarını yükler.
+4. Laravel test ortamını hazırlar.
+5. Otomatik testleri çalıştırır.
+6. Docker imajını oluşturur.
+
+### Testleri Çalıştırma
+
+Docker container içerisinde testleri çalıştırmak için:
+
+```bash
+docker compose exec app php artisan test
+```
+
+GitHub Actions test ortamında veritabanı olarak SQLite kullanılmaktadır.
+
+### Docker Servislerini Durdurma
+
+```bash
+docker compose down
+```
+
+### Projenin Amacı
+
+Bu projenin amacı, modern DevOps araçlarını kullanarak Laravel API uygulamasının paketlenmesini, otomatik test edilmesini, sürekli entegrasyonunu ve izlenmesini göstermektir.
+
+### Lisans
+
+Bu proje eğitim amacıyla geliştirilmiştir.
