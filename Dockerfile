@@ -14,6 +14,8 @@ WORKDIR /var/www
 
 COPY . .
 
+RUN touch .env
+
 RUN composer install --no-interaction --prefer-dist
 
 RUN chmod -R 775 storage bootstrap/cache
