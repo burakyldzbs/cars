@@ -36,6 +36,14 @@ class BidController extends Controller
         }
 
         if ($validated['amount'] <= $auction->current_price) {
+
+            Log::warning('Bid rejected: amount is too low', [
+                'auction_id' => $auction->id,
+                'user_id' => $validated['user_id'],
+                'bid_amount' => $validated['amount'],
+                'current_price' => $auction->current_price,
+            ]);
+
             return response()->json([
                 'success' => false,
                 'message' => 'Bid must be higher than current price.',
