@@ -237,7 +237,7 @@ docker compose down -v
 
 ## 11. Project Objective
 
-The objective of this project is to demonstrate the complete workflow of packaging, testing, deploying, and monitoring a Laravel API application using Docker, GitHub Actions, Prometheus, and Grafana.
+The objective of this project is to demonstrate the workflow of packaging, testing, and monitoring a Laravel API application using Docker, GitHub Actions, Prometheus, and Grafana.
 
 ## 12. License
 
@@ -475,8 +475,7 @@ docker compose down -v
 
 ## 11. Projenin Amacı
 
-Bu projenin amacı Docker, GitHub Actions, Prometheus ve Grafana kullanarak Laravel tabanlı bir API uygulamasının paketlenmesi, test edilmesi, dağıtılması ve izlenmesi süreçlerini göstermektir.
-
+Bu projenin amacı Docker, GitHub Actions, Prometheus ve Grafana kullanarak Laravel tabanlı bir API uygulamasının paketlenmesi, test edilmesi ve izlenmesi süreçlerini göstermektir.
 ## 12. Lisans
 
 Bu proje, Yazılım Dağıtımı ve Bakımı dersi kapsamında eğitim amacıyla geliştirilmiştir.
